@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.samsara.lsp'
+    compileSdk 36
+    packaging { jniLibs { useLegacyPackaging true } }
+    defaultConfig {
+        applicationId 'dev.samsara.lsp'
+        minSdk 30
+        targetSdk 36
+        versionCode 7
+        versionName '3.4-adaptive-shortcuts'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+}
+dependencies {
+    implementation project(':menu')
+    compileOnly files('libs/libxposed-api-102.jar')
+}
+
+
+
+
+

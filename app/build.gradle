@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.samsara.demo'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'dev.samsara.demo'
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions 'activation'
+    productFlavors {
+        standalone {
+            applicationId 'dev.samsara.preview'
+            dimension 'activation'
+            resValue 'string', 'app_name', 'Samsara UI'
+            buildConfigField 'boolean','STANDALONE','true'
+        }
+        host {
+            dimension 'activation'
+            applicationId 'com.miHoYo.Yuanshen'
+            resValue 'string', 'app_name', 'Samsara Test Host'
+            buildConfigField 'boolean','STANDALONE','false'
+        }
+    }
+}
+dependencies { implementation project(':menu') }
+
+

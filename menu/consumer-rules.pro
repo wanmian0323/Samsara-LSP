@@ -1,0 +1,2 @@
+-keep class dev.samsara.menu.NativeBridge { *; }
+-keep class dev.samsara.menu.SamsaraSlot { public *; protected *; }
