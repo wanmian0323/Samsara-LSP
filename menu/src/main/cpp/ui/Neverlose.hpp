@@ -36,7 +36,6 @@ void neverlose() {
     static float bar = 96;
     rect(x + 10, y + ease(bar, ys[nav]), 160, 29, 0x3d3d3b, 3);
     taken = !menu || listOpen;
-    languageButton(x + 16, y + 511, 148, 31, 13, 0x11191f, 0x81bcff);
     for (int j = 0; j < 8; j++) {
         float Y = y + ys[j];
         bool hv = hit(x + 10, Y, 160, 29);
@@ -219,4 +218,5 @@ void neverlose() {
     cy = H * .112f + 170.8f;
     transform(1);
 }
+
 

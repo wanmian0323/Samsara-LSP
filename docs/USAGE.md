@@ -1,10 +1,10 @@
-# Samsara LSP 3.4
+# Samsara LSP 3.6
 
-新版 libxposed 模块，作用域与主进程均为 com.miHoYo.Yuanshen。包名 dev.samsara.lsp，versionCode 7。minSdk 30，适配目标 Android 11–17；未完成所有系统、ROM、框架组合实测。minApiVersion 101、targetApiVersion 102。arm64-v8a / x86_64，GLES3。交付 APK 为调试签名测试包。
+新版 libxposed 模块，作用域与主进程均为 com.miHoYo.Yuanshen。包名 dev.samsara.lsp，versionCode 9。minSdk 30，适配目标 Android 11–17；未完成所有系统、ROM、框架组合实测。minApiVersion 101、targetApiVersion 102。arm64-v8a / x86_64，GLES3。交付 APK 为调试签名测试包。
 
 ## 安装
 
-覆盖安装 Samsara-LSP-3.4.apk，在 LSP 中启用 Samsara LSP，作用域勾选目标应用，完全结束并重启目标应用。模块桌面信息页提供本地预览；本地预览不等同游戏注入测试。
+覆盖安装 Samsara-LSP-3.6.apk，在 LSP 中启用 Samsara LSP，作用域勾选目标应用，完全结束并重启目标应用。模块桌面信息页提供本地预览；本地预览不等同游戏注入测试。
 
 ## 菜单与 HUD
 
@@ -55,3 +55,15 @@ JDK 17、SDK 36、NDK 27.0.12077973、CMake 3.22.1，设置 ANDROID_HOME：
 APK 输出在 lsp/build/outputs/apk/debug。源码不包含本地 SDK、缓存或签名私钥。模块框架入口为 META-INF/xposed/java_init.list；框架日志关键字 Samsara。保留 3.1 的上下文时钟/字体断言修复和 3.2 的 HUD 与菜单动画分离。
 
 libxposed 官方参考：https://github.com/libxposed/example ，https://libxposed.github.io/api/io/github/libxposed/api/package-summary.html 。许可见 LICENSE 与各第三方目录。
+
+## 3.5 实验性防录屏
+
+界面设置新增默认关闭的防录屏开关，自动保存。具体作用范围、失败提示和设备验收步骤见 [防录屏对接说明](CAPTURE.md)。新增字形已补入中文字体子集；需要重建该子集时使用 tests/UpdateCaptureFont.py，输入 Google Fonts 官方 Noto Sans SC 可变字体。
+
+## 3.6 语言、启动与字体
+
+- 语言选项已移入杂项/其他 → Interface Settings（界面设置）→ Language，提供 English / 中文，默认 English；显式选择后的语言随配置保存。原三个页面上的独立语言按钮已移除。
+- 每次进程冷启动从 Opai 开始；其它功能状态、设置和位置仍恢复。运行中可继续切换 Modern / Neverlose。
+- 字体源文件位于 menu/src/main/fonts，CMake 使用 EmbeddedFonts.cmake 将原始字节编入各 ABI 原生库的只读段。APK 不含独立 .ttf/.otf/.ttc/.woff 文件，也不向共享存储导出字体。
+- APK 中保留 assets/licenses 下的字体许可文本。源码包保留原始字体，供可复现构建使用；字体不是加密或不可提取的数据。
+- samsara-v33.xml 等旧文件来自之前 ADB 的界面转储，不是模块运行时生成的文件。新版不写共享存储 XML，配置仍存宿主应用私有目录。

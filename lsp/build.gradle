@@ -7,8 +7,8 @@ android {
         applicationId 'dev.samsara.lsp'
         minSdk 30
         targetSdk 36
-        versionCode 7
-        versionName '3.4-adaptive-shortcuts'
+        versionCode 9
+        versionName '3.6-embedded-fonts'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -20,6 +20,8 @@ dependencies {
     implementation project(':menu')
     compileOnly files('libs/libxposed-api-102.jar')
 }
+
+
 
 
 

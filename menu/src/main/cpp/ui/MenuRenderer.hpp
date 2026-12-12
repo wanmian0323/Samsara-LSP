@@ -63,6 +63,7 @@ void render() {
         widgets[5] = {W - 167, H - 98, 150, 49};
         persist(0, false);
         loadConfiguration();
+        if (coldUiStart) { gui->items[1].v = 0; coldUiStart = false; }
         for (auto& p : panels)
             for (auto& r : p.rows) {
                 S out;
@@ -76,6 +77,8 @@ void render() {
                 r.name = out;
             }
     }
+    for (const auto& setting : gui->items)
+        if (setting.name == "Language") chinese = setting.v != 0;
     if (!ImGui::IsMouseDown(0)) {
         drag = -1;
         moving = nullptr;
@@ -193,7 +196,6 @@ void render() {
         font = google;
     } else {
         transform(zoom);
-        languageButton(30, 12, 67, 20, 9, 0x1c1f29, accent);
         float X = W - 182;
         ease(configA, config, 30);
         font = regular;
@@ -257,6 +259,8 @@ void render() {
     }
 
 }
+
+
 
 
 

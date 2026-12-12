@@ -10,6 +10,8 @@ void init() {
     gui->items.push_back(mode("Style", {"Opai", "Modern", "Neverlose"}));
     gui->items.push_back(mode("Interface", {"LiquidGlass", "Normal"}));
     gui->items.push_back(num("UI Scale", 1.f, .5f, 1.5f, .05f));
+    gui->items.push_back(flag("Exclude From Capture", false));
+    gui->items.push_back(mode("Language", {"English", "Chinese"}));
     hud->items.push_back(mode("Target Mode", {"Classic", "Opai"}));
     for (S n : {"Show Armor", "Theme Color", "Outline", "Show Win or Loss", "Health Animation", "Lowercase",
                 "Show suffix", "Background", "Shadow", "Right line"})
@@ -26,6 +28,8 @@ void init() {
         row.items.push_back(flag("Screen Shortcut", false));
     }
 }
+
+
 
 
 

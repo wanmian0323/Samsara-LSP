@@ -1,16 +1,5 @@
 #pragma once
 bool chinese = false;
-bool loadLanguage(const filesystem::path& file) {
-    S value;
-    ifstream(file) >> value;
-    return value == "zh-CN";
-}
-bool saveLanguage(const filesystem::path& file, bool zh) {
-    ofstream out(file);
-    out << (zh ? "zh-CN" : "en");
-    out.close();
-    return !out.fail();
-}
 ImFont* zhFace = nullptr;
 S localeKey(const S& s) {
     S k;
@@ -47,8 +36,11 @@ Press a key=请按键
 GLOBAL=全局
 None=无
 Style=界面风格
+Language=语言
+Chinese=中文
 UI Scale=界面缩放
 Auto Save=自动保存
+Exclude From Capture=防录屏
 Interface=渲染风格
 LiquidGlass=液态玻璃
 Modern=现代
@@ -315,6 +307,7 @@ WindCharge=风弹
     return result;
 }();
 S translated(const S& s) {
+    if (!chinese && localeKey(s) == "clickgui") return "Interface Settings";
     if (!chinese || s.empty() || static_cast<unsigned char>(s.front()) >= 224)
         return s;
     auto it = translations.find(localeKey(s));
@@ -341,5 +334,8 @@ S translated(const S& s) {
 ImFont* textFace(const S& s) {
     return any_of(s.begin(), s.end(), [](unsigned char c) { return c >= 0xe0; }) ? zhFace : font;
 }
+
+
+
 
 

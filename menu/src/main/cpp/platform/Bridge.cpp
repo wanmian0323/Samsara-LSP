@@ -58,7 +58,7 @@ JNI_FN jboolean BRIDGE(create)(JNIEnv* env, jclass, jobject assets, jstring path
     if (!initialized) {
         init();
         initialized = true;
-        chinese = !filesystem::exists(root / "language.ini") || loadLanguage(root / "language.ini");
+        chinese = false; // English is the default; the Language setting restores explicit choices.
     } else {
         drag = -1;
         moving = nullptr;
@@ -95,7 +95,7 @@ JNI_FN jint BRIDGE(frame)(JNIEnv*, jclass, jint width, jint height, jfloat secon
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     return (chinese ? 1 : 0) | (menu ? 2 : 0) | (edit ? 4 : 0) | (style() << 3) |
-           ((focusSearch && menu) ? 32 : 0);
+           ((focusSearch && menu) ? 32 : 0) | (captureExcluded() ? 64 : 0);
 }
 
 JNI_FN void BRIDGE(pointer)(JNIEnv*, jclass, jint action, jfloat x, jfloat y, jfloat amount) {
@@ -222,5 +222,7 @@ JNI_FN jfloatArray BRIDGE(quickRegions)(JNIEnv* env, jclass) {
 JNI_FN void BRIDGE(quickTouch)(JNIEnv*, jclass, jint action, jfloat x, jfloat y, jfloat dx, jfloat dy) {
     if (ready) quickTouch(action, x, y, dx, dy);
 }
+
+
 
 

@@ -2,6 +2,11 @@
 int style() {
     return int(gui->items[1].v);
 }
+bool captureExcluded() {
+    for (const auto& setting : gui->items)
+        if (setting.name == "Exclude From Capture") return setting.v != 0;
+    return false;
+}
 bool glass() {
     return gui->items[2].v == 0;
 }
@@ -71,24 +76,6 @@ bool match(Row& r) {
         return true;
     auto it = translations.find(localeKey(r.name));
     return it != translations.end() && it->second.find(query) != S::npos;
-}
-void languageButton(float x, float y, float w, float h, float size, C bg, C tint) {
-    bool hover = menu && hit(x, y, w, h);
-    static float u = 0;
-    ease(u, hover, 18);
-    rect(x, y, w, h, blend(bg, tint, .08f + .12f * u), h * .28f);
-    outline(x, y, w, h, tint, h * .28f, .4f + .45f * u);
-    float X = x + h * .64f, Y = y + h * .5f, R = h * .26f;
-    dl->AddCircle(pt(X, Y), R * z, color(tint), 24, .8f * z);
-    dl->AddEllipse(pt(X, Y), V(R * .46f * z, R * z), color(tint), 0, 24, .65f * z);
-    line(X - R, Y, X + R, Y, tint, .65f);
-    S caption = chinese ? "English" : "中文";
-    label(x + (w + h) * .5f, Y, caption, size, tint, 1, .5f);
-    if (hover && click()) {
-        chinese = !chinese;
-        if (!saveLanguage(root / "language.ini", chinese))
-            message(chinese ? "无法保存语言偏好" : "Unable to save language");
-    }
 }
 void search(float x, float y, float w, float h, bool nl, C text) {
     auto& io = ImGui::GetIO();
@@ -165,6 +152,8 @@ void resetWindows() {
 }
 #include "Modern.hpp"
 #include "Neverlose.hpp"
+
+
 
 
 

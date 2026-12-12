@@ -11,6 +11,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 final class MenuSurface extends GLSurfaceView implements GLSurfaceView.Renderer {
     private final TouchRouter touch;
+    private final CaptureExclusionController capture;
     private final boolean demo;
     private final IntConsumer listener;
     private int width, height;
@@ -27,6 +28,15 @@ final class MenuSurface extends GLSurfaceView implements GLSurfaceView.Renderer 
         this.demo = demo;
         this.listener = listener;
         touch = new TouchRouter(this);
+        capture = new CaptureExclusionController(this, (status, error) -> {
+            if (error != null) {
+                android.util.Log.w("SamsaraCapture", "Capture exclusion " + status, error);
+                android.widget.Toast.makeText(getContext(),
+                        ((state & 1) != 0 ? "防录屏设置失败：" : "Capture exclusion unavailable: ")
+                                + error.getClass().getSimpleName(), android.widget.Toast.LENGTH_LONG).show();
+            } else android.util.Log.i("SamsaraCapture", "Capture exclusion " + status);
+            listener.accept(state);
+        });
         setEGLContextClientVersion(3);
         setEGLConfigChooser(8, 8, 8, 8, 0, 0);
         if (!demo) {
@@ -61,8 +71,20 @@ final class MenuSurface extends GLSurfaceView implements GLSurfaceView.Renderer 
         quickAreas = NativeBridge.quickRegions();
         if (flags != state) {
             state = flags;
-            post(() -> listener.accept(flags));
+            post(() -> {
+                capture.request((flags & 64) != 0);
+                listener.accept(flags);
+            });
         }
+    }
+    String captureStatus() { return capture.status(); }
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        capture.start();
+    }
+    @Override protected void onDetachedFromWindow() {
+        capture.stop();
+        super.onDetachedFromWindow();
     }
     void command(int id) { queueEvent(() -> NativeBridge.command(id)); }
     void search(String text) { queueEvent(() -> NativeBridge.search(text)); }
@@ -124,6 +146,9 @@ final class MenuSurface extends GLSurfaceView implements GLSurfaceView.Renderer 
         return true;
     }
 }
+
+
+
 
 
 

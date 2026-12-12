@@ -23,7 +23,7 @@ void persist(int slot, bool write) {
             if (r.key < ImGuiKey_NamedKey_BEGIN || r.key >= ImGuiKey_NamedKey_END)
                 r.key = 0;
             for (auto& s : r.items) {
-                if (s.name == "Screen Shortcut" || s.name == "UI Scale") continue; // Legacy preset layout stays compatible.
+                if (s.name == "Screen Shortcut" || s.name == "UI Scale" || s.name == "Exclude From Capture" || s.name == "Language") continue; // Legacy preset layout stays compatible.
                 io(s.v);
                 s.v = clamp(s.v, s.l, s.h);
             }
@@ -121,6 +121,8 @@ void autosaveConfiguration() {
     checked = T;
     saveConfiguration();
 }
+
+
 
 
 

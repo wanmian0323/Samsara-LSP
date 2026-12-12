@@ -12,29 +12,27 @@ static map<S, Sprite> sprites;
 static ImFont *google, *regular, *bold, *product, *rock, *rockM, *rockB;
 using Asset = unique_ptr<AAsset, decltype(&AAsset_close)>;
 
-static ImFont* loadFont(AAssetManager* mgr, const S& name) {
-    Asset a(AAssetManager_open(mgr, ("fonts/" + name + ".ttf").c_str(), AASSET_MODE_BUFFER), AAsset_close);
-    if (!a)
-        return nullptr;
-    int size = AAsset_getLength(a.get());
-    void* data = IM_ALLOC(size);
-    if (AAsset_read(a.get(), data, size) != size) {
-        IM_FREE(data);
-        return nullptr;
+#include "EmbeddedFonts.hpp"
+static ImFont* loadFont(const S& name) {
+    for (const auto& data : embeddedFonts) if (name == data.name) {
+        ImFontConfig config;
+        config.FontDataOwnedByAtlas = false; // Read-only data belongs to the shared library.
+        return ImGui::GetIO().Fonts->AddFontFromMemoryTTF(
+            const_cast<unsigned char*>(data.data), int(data.size), 16, &config);
     }
-    return ImGui::GetIO().Fonts->AddFontFromMemoryTTF(data, size, 16);
+    return nullptr;
 }
-static bool loadFonts(AAssetManager* mgr) {
-    google = font = loadFont(mgr, "googlesans-medium");
-    regular = loadFont(mgr, "googlesans-regular");
-    bold = loadFont(mgr, "googlesans-bold");
-    product = loadFont(mgr, "productsans-medium");
-    rock = loadFont(mgr, "rockstar-regular");
-    rockM = loadFont(mgr, "rockstar-medium");
-    rockB = loadFont(mgr, "rockstar-bold");
+static bool loadFonts(AAssetManager*) {
+    google = font = loadFont("googlesans-medium");
+    regular = loadFont("googlesans-regular");
+    bold = loadFont("googlesans-bold");
+    product = loadFont("productsans-medium");
+    rock = loadFont("rockstar-regular");
+    rockM = loadFont("rockstar-medium");
+    rockB = loadFont("rockstar-bold");
     if (!font || !regular || !bold || !product || !rock || !rockM || !rockB)
         return false;
-    zhFace = loadFont(mgr, "NotoSansSC-Regular");
+    zhFace = loadFont("NotoSansSC-Regular");
     ImGui::GetIO().FontDefault = google;
     return zhFace != nullptr;
 }
@@ -111,3 +109,4 @@ void potion(float x, float y, int n) {
         X += c == ':' ? 2.5f : 5.5f;
     }
 }
+

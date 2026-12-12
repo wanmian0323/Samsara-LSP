@@ -40,6 +40,7 @@ Row targets[2] = {{"Combat", true, {}}, {"Visual", true, {}}};
 Row *hud, *gui, *binding;
 Setting* moving;
 
+bool coldUiStart = true;
 bool menu = true, edit = false, config = false, taken = false;
 float dt, T, start = -1, opacity = 0, zoom = 1, closeA, closeZ, W, H, scale, z, alpha = 1, mx, my, cx, cy,
              dx, dy, configA;
@@ -77,6 +78,7 @@ void message(S s, int kind = 0) {
 void add(int i, S n, bool b, vector<Setting> a) {
     panels[i].rows.push_back({n, b, a});
 }
+
 
 
 

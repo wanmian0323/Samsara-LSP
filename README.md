@@ -15,8 +15,9 @@ Android LSPosed 菜单模块，提供 **Opai / Modern / Neverlose** 三套界面
 1. 从 [Releases](https://github.com/wanmian0323/Samsara-LSP/releases) 下载 APK，在 LSPosed 中启用，作用域选择 `com.miHoYo.Yuanshen`，重启目标应用。
 2. **音量加打开菜单，音量减收起菜单**，正常调音量功能保留；HUD 独立显示。
 3. 在「杂项 / 其他 → 界面设置」切换风格和调整缩放。长按功能可启用「快速开关」，收起菜单后点击控制、拖动定位。
+4. 界面设置中的实验性「防录屏」尝试排除模块渲染图层，依赖系统支持，详见 [对接说明](docs/CAPTURE.md)。
 
-功能状态、设置和位置自动保存。当前为 UI 演示，不包含游戏内部功能实现。适配目标 Android 11–17，已在 Android 16 平板验证；其余环境仍需测试。
+默认 English、冷启动 Opai；语言在界面设置中切换，配置自动保存。APK 无独立字体文件。仅 UI 演示，适配目标 Android 11–17，3.6 实机效果仍需验证。
 
 ## 构建
 

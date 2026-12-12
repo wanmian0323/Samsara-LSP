@@ -71,8 +71,16 @@ int main(int argc, char** argv) {
     setMenuVisible(true);
     frame(32);
     require(style() == 0 && opacity > .99f, "Opai opens");
-    tap(60, 22);
-    require(chinese && loadLanguage(root / "language.ini"), "language and persistence");
+    require(!chinese, "English is the default language");
+    Setting* languageSetting = nullptr;
+    for (auto& setting : gui->items) if (setting.name == "Language") languageSetting = &setting;
+    require(languageSetting != nullptr, "language selection lives inside interface settings");
+    languageSetting->v = 1;
+    frame(2);
+    require(chinese, "language selection switches to Chinese");
+    require(saveConfiguration(), "language preference saves with configuration");
+    languageSetting->v = 0; loadConfiguration(); frame(2);
+    require(chinese, "language preference restores");
     tap(60, panels[0].y + 31, 1);
     require(panels[0].rows[0].open && !panels[0].rows[0].on, "hold opens settings without switching");
     tap(60, panels[0].y + 31);
@@ -236,6 +244,27 @@ int main(int argc, char** argv) {
     require(saveConfiguration(), "configuration can atomically replace previous save");
     quick.on = true; loadConfiguration();
     require(!quick.on, "latest disabled state is restored too");
+    Setting* captureSetting = nullptr;
+    for (auto& setting : gui->items) if (setting.name == "Exclude From Capture") captureSetting = &setting;
+    require(captureSetting && !captureExcluded(), "capture exclusion is available and opt-in");
+    captureSetting->v = 1;
+    require(captureExcluded(), "capture flag follows the UI setting");
+    setMenuVisible(false);
+    frame(40);
+    require(captureExcluded() && ImGui::GetDrawData()->TotalVtxCount > 500,
+            "capture preference does not disable HUD or rendering");
+    require(saveConfiguration(), "capture preference saves");
+    captureSetting->v = 0; loadConfiguration();
+    require(captureExcluded(), "capture preference restores on restart");
+    captureSetting->v = 0; saveConfiguration();
+    captureSetting->v = 1; loadConfiguration();
+    require(!captureExcluded(), "disabled capture preference restores too");
+    gui->items[1].v = 2;
+    saveConfiguration();
+    coldUiStart = true;
+    start = -1;
+    frame(2);
+    require(style() == 0 && chinese, "cold startup selects Opai while preserving chosen language");
     filesystem::remove(root / "configuration-v1.txt");
     filesystem::remove(root / "configuration-v1.tmp");
     filesystem::remove(root / "layout0.ini");
@@ -244,6 +273,9 @@ int main(int argc, char** argv) {
     filesystem::remove(root / "layout1.ini");
     filesystem::remove(root);
 }
+
+
+
 
 
 

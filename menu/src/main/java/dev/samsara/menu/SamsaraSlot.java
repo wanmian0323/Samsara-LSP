@@ -47,7 +47,8 @@ public final class SamsaraSlot extends FrameLayout {
         zh = (state & 1) != 0;
         String[] styles = {"Opai", "Modern", "Neverlose"};
         setContentDescription("Samsara menu " + ((state & 6) != 0 ? "shown" : "hidden")
-                + "; UI=" + styles[(state >> 3) & 3]);
+                + "; UI=" + styles[(state >> 3) & 3]
+                + "; Capture=" + (surface == null ? "off" : surface.captureStatus()));
         boolean focus = (state & 32) != 0;
         if (focus && !searching && isAttachedToWindow()) searchDialog();
         searching = focus;
@@ -89,4 +90,5 @@ public final class SamsaraSlot extends FrameLayout {
     }
     public void resume() { if (surface != null) surface.onResume(); }
 }
+
 

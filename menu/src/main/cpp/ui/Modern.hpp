@@ -15,7 +15,6 @@ void modern() {
         rect(x + 5, y + 5, 109, 333, 0x23252e, 12, 140.f / 255);
     }
     taken = !menu || activeWindow() >= 0 || dragged >= 0;
-    languageButton(x + 13, y + 306, 93, 21, 8.5f, g ? 0xecf3ff : 0x23252e, g ? 0x264f94 : 0xdbc6ff);
     search(x + 13, y + 13, 93, 14, false, text);
     label(x + 14, y + 38, "Functions", 6, text, .52);
     int order[] = {0, 1, 3, 2, 4, 5};
@@ -101,3 +100,4 @@ void modern() {
     taken = !menu;
     drawWindows(g, text, ac);
 }
+
