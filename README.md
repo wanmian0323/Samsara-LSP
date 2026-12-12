@@ -2,6 +2,14 @@
 
 Android LSPosed 菜单模块，提供 **Opai / Modern / Neverlose** 三套界面、独立 HUD、主题快捷开关与自动配置保存。
 
+## 界面预览
+
+早期演示截图，仅展示界面风格。
+
+| Opai | Modern | Neverlose |
+| :---: | :---: | :---: |
+| [![Opai 界面](docs/opai.png)](docs/opai.png) | [![Modern 界面](docs/modern.png)](docs/modern.png) | [![Neverlose 界面](docs/neverlose.png)](docs/neverlose.png) |
+
 ## 使用
 
 1. 从 [Releases](https://github.com/wanmian0323/Samsara-LSP/releases) 下载 APK，在 LSPosed 中启用，作用域选择 `com.miHoYo.Yuanshen`，重启目标应用。
