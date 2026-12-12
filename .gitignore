@@ -1,0 +1,15 @@
+**/build/
+**/.cxx/
+.gradle/
+.idea/
+local.properties
+*.iml
+*.jks
+*.keystore
+dist/
+
+release/
+*.log
+*.tmp
+*.pid
+
